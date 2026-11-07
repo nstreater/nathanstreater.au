@@ -6,3 +6,8 @@
 /photography  /life              301
 /japan-2026   /life/japan-2026   301
 /cart         /                  301
+
+# Squarespace served its sitemap at /sitemap.xml, and search engines still ask for it.
+/sitemap.xml  /sitemap-index.xml  301
+# Some browsers and link previews request /favicon.ico directly.
+/favicon.ico  /favicon-32.png     301
