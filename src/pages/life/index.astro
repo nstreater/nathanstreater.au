@@ -1,0 +1,193 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import markdown from '../../content/pages/life.md?raw';
+import { regions } from '../../data/japan';
+import dominion from '../../assets/photography/dominion.jpg';
+import graffiti from '../../assets/photography/train-station-graffiti.jpg';
+import cathedral from '../../assets/photography/cathedral-rocks.jpg';
+import bark from '../../assets/photography/hanging-bark.jpg';
+
+const photos = [
+  {
+    img: dominion,
+    title: 'Dominion.',
+    caption: 'Light painting at La Perouse, Sydney. Second place, Cliftons Art Prize 2012.',
+    alt: 'A glowing green orb of light painted under a sandstone overhang at night, La Perouse, Sydney',
+  },
+  {
+    img: graffiti,
+    title: 'Train Station Graffiti.',
+    caption: 'Light painting at an abandoned train station.',
+    alt: 'Ribbons of pink, blue and orange light painted under the shelter of an abandoned train platform at night',
+  },
+  {
+    img: cathedral,
+    title: 'Cathedral Rocks.',
+    caption: 'A sunrise long exposure.',
+    alt: 'Waves washing over rocks towards two sea stacks under a pink sunrise sky, Cathedral Rocks',
+  },
+  {
+    img: bark,
+    title: 'Hanging Bark.',
+    caption: 'Jenolan Caves.',
+    alt: 'Strips of bark hanging from tall trees in front of a waterfall, Jenolan Caves',
+  },
+];
+---
+
+<Base
+  title="Life and photography · Nathan Streater"
+  description="Life, mostly through a lens: light painting and long exposures, and a photo trip through Japan in 2026. Plus surfing, gaming and Bindi."
+  markdown={markdown}
+  mdPath="/life.md"
+>
+  <header class="page-head wrap">
+    <h1 class="display">Life, mostly through a <span class="hl swipe">lens</span>.</h1>
+    <p class="lede">When I'm not surfing or gaming, I'm usually out with a camera. And I'm always up for a good gin or a frothy beer.</p>
+  </header>
+
+  <section class="row wrap" aria-labelledby="photo-h">
+    <h2 id="photo-h" class="row-heading">Photography</h2>
+    <div class="body">
+      <p class="big">
+        I shoot light painting and long exposures. In 2012, my work was shown at a Sydney Institute of Photography exhibition
+        and made the top 30 in the Shutterbug Awards.
+      </p>
+      <div class="frames">
+        {
+          photos.map((p, i) => (
+            <figure class={`f${i + 1}`}>
+              <Image
+                src={p.img}
+                alt={p.alt}
+                widths={[400, 720, 1000]}
+                sizes={i === 0 ? '(min-width: 1240px) 834px, (min-width: 900px) 58vw, 100vw' : '(min-width: 900px) 29vw, (min-width: 700px) 50vw, 100vw'}
+                quality={70}
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+              <figcaption>
+                <strong>{p.title}</strong> {p.caption}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="japan-h">
+    <h2 id="japan-h" class="row-heading">Japan 2026</h2>
+    <div class="body">
+      <p class="big">
+        From snow in Hokkaido to Tokyo's streets, Kyoto's temples, Osaka at night, the deer of Nara and the history of
+        Hiroshima.
+      </p>
+      <ul class="strip">
+        {
+          regions.map((r) => (
+            <li>
+              <a href={`/life/japan-2026#${r.slug}`}>
+                <Image src={r.cover} alt="" widths={[240, 480]} sizes="(min-width: 900px) 12vw, (min-width: 700px) 18vw, 45vw" quality={70} />
+                <span>{r.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="go" href="/life/japan-2026">See Japan 2026 <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
+    </div>
+  </section>
+
+  <Closing />
+</Base>
+
+<style>
+
+  /* Four frames, not four equal cards: one lead image, three supporting */
+  .frames {
+    display: grid;
+    gap: var(--s-4) var(--s-3);
+    width: 100%;
+    margin-top: var(--s-2);
+  }
+  figure {
+    margin: 0;
+    display: grid;
+    gap: var(--s-1);
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--s-1);
+    background: var(--paper-2);
+  }
+  figcaption {
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--ink-2);
+  }
+  figcaption strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  @media (min-width: 700px) {
+    .frames {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .f1 {
+      grid-column: 1 / -1;
+    }
+    .f2 {
+      grid-column: span 3;
+    }
+    .f3 {
+      grid-column: span 3;
+    }
+    .f4 {
+      grid-column: 2 / span 4;
+    }
+  }
+
+  .strip {
+    list-style: none;
+    margin: var(--s-2) 0 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-3) var(--s-2);
+  }
+  @media (min-width: 700px) {
+    .strip {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .strip a {
+    display: grid;
+    gap: var(--s-1);
+    text-decoration: none;
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+  }
+  .strip img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--s-1);
+    transition:
+      scale 500ms var(--ease-out),
+      filter 300ms;
+  }
+  @media (hover: hover) {
+    .strip a:hover img {
+      scale: 1.03;
+    }
+  }
+  @media (hover: hover) {
+    .strip a:hover span {
+      color: var(--hi-ink);
+    }
+  }
+</style>

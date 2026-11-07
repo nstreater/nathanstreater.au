@@ -1,0 +1,727 @@
+---
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+// Sub-pages highlight their section (e.g. /life/japan-2026 -> /life).
+const section = '/' + (current.split('/')[1] ?? '');
+// Thinking stays out of the nav until the first real piece exists (PRODUCT.md).
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Work' },
+  { href: '/life', label: 'Life' },
+  { href: '/contact', label: 'Contact' },
+];
+const themes = [
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+  { id: 'system', label: 'System', note: 'Follows your device' },
+];
+---
+
+<header class="bar" transition:persist="site-nav">
+  <div class="veil" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+  <div class="group">
+    <nav class="pill" aria-label="Main">
+      <ul>
+        <li class="mark" aria-hidden="true"></li>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={section === l.href ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <button class="more" type="button" aria-expanded="false" aria-controls="tool-panel" aria-label="View and theme options">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+      </button>
+
+      <div class="panel" id="tool-panel">
+        <div class="section">
+          <p class="section-label">View</p>
+          <div class="seg" role="group" aria-label="Content view">
+            <button type="button" data-view="human" aria-pressed="true" aria-describedby="tip-human">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c.6-3.8 3.4-6 7-6s6.4 2.2 7 6"></path></svg>
+              <span class="text">
+                <span class="name">Human</span>
+                <span class="tip" id="tip-human" role="tooltip">Human view: the designed page</span>
+              </span>
+              <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </button>
+            <button type="button" data-view="agent" aria-pressed="false" aria-describedby="tip-agent">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4.5l1.6 4.4 4.4 1.6-4.4 1.6L10 16.5l-1.6-4.4L4 10.5l4.4-1.6z"></path><path d="M17.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>
+              <span class="text">
+                <span class="name">Agent</span>
+                <span class="tip" id="tip-agent" role="tooltip">Agent view: this page as plain Markdown, for AI tools</span>
+              </span>
+              <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="section theme">
+          <p class="section-label">Theme</p>
+          <button class="theme-btn" type="button" aria-expanded="false" aria-controls="theme-menu" aria-label="Theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17z"></path></svg>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="group" aria-label="Theme">
+            {
+              themes.map((t) => (
+                <button type="button" data-theme-choice={t.id} aria-pressed={t.id === 'system' ? 'true' : 'false'}>
+                  <span class="text">
+                    <span class="name">{t.label}</span>
+                    {t.note && <span class="note">{t.note}</span>}
+                  </span>
+                  <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .bar {
+    position: fixed;
+    inset: var(--s-2) 0 auto;
+    z-index: 50;
+    padding-inline: var(--gutter);
+    pointer-events: none;
+  }
+  /* Progressive blur under the nav: four stacked layers, 8px at the top easing
+     through 4, 2 and 1px, each masked into the next, so the blur thins out with
+     no edge. The container itself must carry no filter, mask or opacity (and
+     nothing above it a view-transition-name), or the layers can't see the page. */
+  .veil {
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--s-10);
+    pointer-events: none;
+  }
+  .veil i,
+  .veil b {
+    position: absolute;
+    inset: 0;
+  }
+  .veil i:nth-child(1) {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 50%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 50%);
+  }
+  .veil i:nth-child(2) {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 15%, #000 35%, #000 50%, transparent 70%);
+    mask-image: linear-gradient(to bottom, transparent 15%, #000 35%, #000 50%, transparent 70%);
+  }
+  .veil i:nth-child(3) {
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 40%, #000 55%, #000 70%, transparent 85%);
+    mask-image: linear-gradient(to bottom, transparent 40%, #000 55%, #000 70%, transparent 85%);
+  }
+  .veil i:nth-child(4) {
+    -webkit-backdrop-filter: blur(1px);
+    backdrop-filter: blur(1px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 60%, #000 75%, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 60%, #000 75%, #000 85%, transparent 100%);
+  }
+  /* A light wash of the page colour, eased out, on its own layer */
+  .veil b {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--paper) 45%, transparent) 0%,
+      color-mix(in srgb, var(--paper) 25%, transparent) 40%,
+      color-mix(in srgb, var(--paper) 8%, transparent) 75%,
+      transparent 100%
+    );
+  }
+  .group {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--s-1);
+  }
+  /* .tools draws its glass on ::before, not on itself: an element with its own
+     backdrop-filter traps nested popovers (theme menu, tooltips) so their blur
+     can only see inside it. */
+  .tools::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow:
+      inset 0 0 0 1px var(--glass-edge),
+      var(--shadow);
+  }
+  .pill,
+  .tip,
+  .theme-menu {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow:
+      inset 0 0 0 1px var(--glass-edge),
+      var(--shadow);
+  }
+  .tip,
+  .theme-menu {
+    background: var(--glass-strong);
+  }
+  .pill,
+  .tools {
+    pointer-events: auto;
+    border-radius: 999px;
+  }
+  .tools {
+    position: relative;
+    /* Own stacking layer so the ::before glass stays above the blur band */
+    z-index: 0;
+  }
+  .pill ul {
+    display: flex;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+  }
+  .pill a {
+    display: block;
+    padding: 4px var(--s-2);
+    border-radius: 999px;
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--ink-2);
+    text-decoration: none;
+    transition:
+      color 200ms,
+      background-color 200ms,
+      scale 160ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .pill a:hover {
+      color: var(--ink);
+    }
+    .pill a:not([aria-current='page']):hover {
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+    }
+  }
+  .pill a:active {
+    scale: 0.96;
+  }
+  .pill ul {
+    position: relative;
+  }
+  .pill li:not(.mark) {
+    position: relative;
+    z-index: 1;
+  }
+  .pill a[aria-current='page'] {
+    color: var(--hi-ink);
+  }
+
+  /* The highlighter pill behind the current page. It moves with transform and
+     width (no layout-shifting left/right) on a spring curve: a heavy start, a
+     ~6% overshoot, then it settles, so it lands with some weight. */
+  .mark {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--w, 0px);
+    translate: var(--x, 0px) 0;
+    border-radius: 999px;
+    background: var(--hi-bg);
+    pointer-events: none;
+  }
+
+  button {
+    font: inherit;
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--ink-2);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    border-radius: 999px;
+    padding: 4px var(--s-1);
+    transition: color 200ms, background-color 200ms;
+  }
+  @media (hover: hover) {
+    button:hover {
+      color: var(--ink);
+    }
+  }
+  svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .more svg circle,
+  .theme-btn .fill {
+    fill: currentColor;
+    stroke: none;
+  }
+  @media (min-width: 720px) {
+    .seg button[aria-pressed='true'] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+  .text {
+    display: grid;
+    text-align: left;
+  }
+  .theme-menu button {
+    text-align: left;
+  }
+  .note {
+    font-size: var(--t-xs);
+    line-height: var(--l-xs);
+    color: var(--ink-2);
+  }
+  .theme-menu button[aria-pressed='true'] {
+    color: var(--ink);
+  }
+  .check {
+    margin-left: auto;
+    opacity: 0;
+  }
+  [aria-pressed='true'] > .check {
+    opacity: 1;
+  }
+
+  /* ---------- Desktop: icons in a pill, poppers on hover ---------- */
+  @media (min-width: 720px) {
+    .tools {
+      position: absolute;
+      right: var(--gutter);
+      top: 0;
+    }
+    .more,
+    .section-label,
+    .seg .name,
+    .seg .check {
+      display: none;
+    }
+    .panel,
+    .seg {
+      display: flex;
+      align-items: center;
+    }
+    .panel {
+      padding: 4px;
+    }
+    /* Icon-only on desktop: drop the label wrapper so the icon centres in its circle */
+    .seg .text {
+      display: contents;
+    }
+    .seg button,
+    .theme-btn {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      justify-content: center;
+      padding: 0;
+    }
+    .theme {
+      position: relative;
+    }
+
+    /* Tooltip popper for Human and Agent */
+    .tip {
+      position: absolute;
+      top: calc(100% + var(--s-2));
+      left: 50%;
+      width: max-content;
+      max-width: 208px;
+      padding: var(--s-1) 12px;
+      border-radius: 12px;
+      color: var(--ink);
+      font-size: var(--t-xs);
+      line-height: var(--l-xs);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      translate: -50% -4px;
+      transition:
+        opacity 160ms,
+        translate 260ms var(--ease-out);
+    }
+    .seg button:hover .tip,
+    .seg button:focus-visible .tip {
+      opacity: 1;
+      translate: -50% 0;
+      transition-delay: 120ms;
+    }
+
+    /* Theme popper: opens on hover, click or keyboard */
+    .theme-menu {
+      position: absolute;
+      top: calc(100% + var(--s-2));
+      right: -4px;
+      width: 208px;
+      padding: var(--s-1);
+      border-radius: var(--s-2);
+      display: grid;
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 -4px;
+      transition:
+        opacity 160ms,
+        translate 260ms var(--ease-out),
+        visibility 0s 260ms;
+    }
+    /* Invisible bridge so the pointer can travel from the button to the menu */
+    .theme-menu::before {
+      content: '';
+      position: absolute;
+      inset: calc(var(--s-2) * -1) 0 100%;
+    }
+    .theme:hover .theme-menu,
+    .theme.open .theme-menu {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+      transition:
+        opacity 160ms,
+        translate 260ms var(--ease-out);
+    }
+    .theme-menu button {
+      border-radius: var(--s-1);
+      padding: var(--s-1) 12px;
+      color: var(--ink);
+    }
+    .theme-menu button[aria-pressed='true'] {
+      background: var(--hi-bg);
+    }
+    .theme-menu button[aria-pressed='true'] .name {
+      color: var(--hi-ink);
+    }
+    .theme-menu button:not([aria-pressed='true']):hover {
+      background: color-mix(in srgb, var(--ink) 6%, transparent);
+    }
+  }
+
+  /* ---------- Mobile: centred pill + menu button, labelled panel ---------- */
+  @media (max-width: 719px) {
+    /* 40px-tall targets on touch: 8 + 24 + 8 */
+    .pill a {
+      padding: var(--s-1) 12px;
+    }
+    .tools {
+      position: relative;
+    }
+    .more {
+      display: inline-flex;
+      width: var(--s-6);
+      height: var(--s-6);
+      justify-content: center;
+      padding: 0;
+    }
+    .theme-btn {
+      display: none;
+    }
+    .panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + var(--s-1));
+      width: 256px;
+      display: grid;
+      gap: var(--s-2);
+      padding: var(--s-2) var(--s-1) var(--s-1);
+      border-radius: var(--s-3);
+      background: var(--paper);
+      -webkit-backdrop-filter: blur(18px) saturate(1.6);
+      backdrop-filter: blur(18px) saturate(1.6);
+      box-shadow:
+        inset 0 0 0 1px var(--glass-edge),
+        var(--shadow);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top right;
+      visibility: hidden;
+      transition:
+        opacity 220ms var(--ease-out),
+        transform 320ms var(--ease-out),
+        visibility 0s 320ms;
+    }
+    .tools.open .panel {
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+      /* Visible at once on open (the close delay must not apply), so its buttons can take focus */
+      transition:
+        opacity 220ms var(--ease-out),
+        transform 320ms var(--ease-out),
+        visibility 0s 0s;
+    }
+    .section-label {
+      margin: 0 0 4px;
+      padding-inline: 12px;
+      font-size: var(--t-xs);
+      line-height: var(--l-xs);
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .seg,
+    .theme-menu {
+      display: grid;
+      gap: 2px;
+      background: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    /* Every option row: label (+ second line) on the left, tick on the right.
+       Active = the same blue highlighter as the nav, in both groups. */
+    .panel .seg button,
+    .panel .theme-menu button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+      padding: var(--s-1) 12px;
+      border-radius: 12px;
+      color: var(--ink);
+      background: none;
+    }
+    .panel .seg button > svg:first-child {
+      display: none;
+    }
+    .panel .seg button .name,
+    .panel .theme-menu button .name {
+      color: var(--ink);
+    }
+    .panel .seg button[aria-pressed='true'],
+    .panel .theme-menu button[aria-pressed='true'] {
+      background: var(--hi-bg);
+    }
+    .panel .seg button[aria-pressed='true'] .name,
+    .panel .theme-menu button[aria-pressed='true'] .name {
+      color: var(--hi-ink);
+      font-weight: 600;
+    }
+    .tip,
+    .note {
+      position: static;
+      background: none;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      padding: 0;
+      font-size: var(--t-xs);
+      line-height: var(--l-xs);
+      color: var(--ink-2);
+    }
+    .check {
+      color: var(--hi-ink);
+    }
+    .more[aria-expanded='true'] {
+      background: var(--hi-bg);
+      color: var(--hi-ink);
+    }
+    .more:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+</style>
+
+<script>
+  function read(key: string) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+  function write(key: string, value: string) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {}
+  }
+
+  function applyTheme(t: string) {
+    const root = document.documentElement;
+    if (t === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', t);
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.themeChoice === t));
+    });
+    const name = t === 'system' ? 'System' : t[0].toUpperCase() + t.slice(1);
+    document.querySelector('.theme-btn')?.setAttribute('aria-label', `Theme: ${name}`);
+  }
+
+  function applyView(v: string) {
+    document.documentElement.dataset.view = v;
+    document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.view === v));
+    });
+  }
+
+  function init() {
+    applyTheme(read('ns-theme') ?? 'system');
+    applyView(read('ns-view') ?? 'human');
+
+    const tools = document.querySelector('.tools');
+    if (!tools || tools.hasAttribute('data-ready')) return;
+    tools.setAttribute('data-ready', '');
+
+    const more = tools.querySelector<HTMLButtonElement>('.more');
+    const theme = tools.querySelector('.theme');
+    const themeBtn = tools.querySelector<HTMLButtonElement>('.theme-btn');
+
+    const closeAll = () => {
+      tools.classList.remove('open');
+      more?.setAttribute('aria-expanded', 'false');
+      theme?.classList.remove('open');
+      themeBtn?.setAttribute('aria-expanded', 'false');
+    };
+
+    more?.addEventListener('click', (e) => {
+      const open = !tools.classList.contains('open');
+      tools.classList.toggle('open', open);
+      more.setAttribute('aria-expanded', String(open));
+      // Opened from the keyboard (Enter/Space give a click with detail 0): move focus into the menu
+      if (open && e.detail === 0) {
+        const target = tools.querySelector<HTMLButtonElement>('.seg button[aria-pressed="true"]');
+        // The panel can still be hidden for a frame while it becomes visible; retry briefly
+        let tries = 0;
+        const focusIn = () => {
+          target?.focus();
+          if (target && document.activeElement !== target && ++tries < 10) setTimeout(focusIn, 30);
+        };
+        requestAnimationFrame(focusIn);
+      }
+    });
+    themeBtn?.addEventListener('click', () => {
+      const open = !theme?.classList.contains('open');
+      theme?.classList.toggle('open', open);
+      themeBtn.setAttribute('aria-expanded', String(open));
+      if (open) tools.querySelector<HTMLButtonElement>('[data-theme-choice][aria-pressed="true"]')?.focus();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const inTools = tools.contains(document.activeElement);
+      const wasThemeOpen = theme?.classList.contains('open');
+      const wasPanelOpen = tools.classList.contains('open');
+      closeAll();
+      // Return focus to the control that opened the menu, so it isn't lost in a hidden panel
+      if (inTools && wasPanelOpen) more?.focus();
+      else if (inTools && wasThemeOpen) themeBtn?.focus();
+    });
+    // Close menus when keyboard focus leaves them
+    tools.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !tools.contains(next)) closeAll();
+      else if (next && theme && !theme.contains(next)) {
+        theme.classList.remove('open');
+        themeBtn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!tools.contains(e.target as Node)) closeAll();
+    });
+
+    tools.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const t = b.dataset.themeChoice ?? 'system';
+        write('ns-theme', t);
+        applyTheme(t);
+        closeAll();
+      }),
+    );
+    tools.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) =>
+      b.addEventListener('click', () => {
+        const v = b.dataset.view ?? 'human';
+        write('ns-view', v);
+        applyView(v);
+        window.scrollTo({ top: 0 });
+        closeAll();
+      }),
+    );
+  }
+
+  // ---------- Current-page highlighter ----------
+  // Driven from JS: the router detaches and re-attaches the persisted nav during
+  // a page swap, which cancels CSS transitions. We note where the pill is just
+  // before the swap, then animate from there once the nav is back.
+  const SPRING =
+    'linear(0, 0.01, 0.04 2.5%, 0.16 6%, 0.5 14%, 0.79 22%, 0.96 30%, 1.04 37%, 1.06 42%, 1.05 48%, 1.02 58%, 1 70%, 0.995 80%, 1)';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const sectionOf = (path: string) => '/' + (path.split('/')[1] ?? '');
+  let from: { x: number; w: number } | null = null;
+
+  function geometry() {
+    const ul = document.querySelector<HTMLElement>('.pill ul');
+    const mark = ul?.querySelector<HTMLElement>('.mark');
+    return ul && mark ? { ul, mark } : null;
+  }
+
+  function placeMark(path: string, animate: boolean) {
+    const g = geometry();
+    if (!g) return;
+    const target = sectionOf(path);
+    let link: HTMLAnchorElement | undefined;
+    g.ul.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => {
+      const on = sectionOf(new URL(a.href).pathname) === target;
+      if (on) {
+        a.setAttribute('aria-current', 'page');
+        link = a;
+      } else a.removeAttribute('aria-current');
+    });
+    if (!link) return;
+    const box = g.ul.getBoundingClientRect();
+    const r = link.getBoundingClientRect();
+    const x = r.left - box.left;
+    const w = r.width;
+    g.mark.style.setProperty('--x', `${x}px`);
+    g.mark.style.setProperty('--w', `${w}px`);
+
+    if (animate && from && !still.matches && (from.x !== x || from.w !== w)) {
+      g.mark.animate(
+        [
+          { translate: `${from.x}px 0`, width: `${from.w}px` },
+          { translate: `${x}px 0`, width: `${w}px` },
+        ],
+        { duration: 720, easing: SPRING },
+      );
+    }
+    from = null;
+  }
+
+  document.addEventListener('astro:before-swap', () => {
+    const g = geometry();
+    if (!g) return;
+    const box = g.ul.getBoundingClientRect();
+    const r = g.mark.getBoundingClientRect();
+    from = { x: r.left - box.left, w: r.width };
+  });
+  document.addEventListener('astro:after-swap', () => placeMark(location.pathname, true));
+  document.addEventListener('astro:page-load', () => placeMark(location.pathname, false));
+  addEventListener('resize', () => placeMark(location.pathname, false));
+
+  document.addEventListener('astro:page-load', init);
+</script>

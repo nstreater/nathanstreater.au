@@ -1,0 +1,82 @@
+---
+---
+
+<section class="close wrap" aria-labelledby="jam-h">
+  <p>Want to partner, need support, or just want to say hello?</p>
+  <h2 id="jam-h"><a class="jam" href="/contact">Let's jam<picture class="hand">
+        <source srcset="/stickers/shaka-still.png" media="(prefers-reduced-motion: reduce)" />
+        <img src="/stickers/shaka.webp" width="192" height="192" alt="(shaka)" loading="lazy" />
+      </picture></a></h2>
+</section>
+
+<style>
+  .close {
+    padding-top: var(--s-8);
+    padding-bottom: var(--s-8);
+    display: grid;
+    gap: var(--s-2);
+  }
+  .close p {
+    font-size: var(--t-lg);
+    line-height: var(--l-lg);
+    color: var(--ink-2);
+  }
+  .close h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: var(--t-5xl);
+    line-height: var(--l-5xl);
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 900px) {
+    .close {
+      padding-top: var(--s-20);
+      padding-bottom: var(--s-16);
+    }
+    .close h2 {
+      font-size: var(--t-6xl);
+      line-height: var(--l-6xl);
+    }
+  }
+  .jam {
+    text-decoration: none;
+    background-image: linear-gradient(var(--hi-bg), var(--hi-bg));
+    background-repeat: no-repeat;
+    background-position: 0 66%;
+    background-size: 0% 70%;
+    transition: background-size 600ms var(--ease-out), color 200ms;
+  }
+  .jam:focus-visible {
+    background-size: 100% 70%;
+    color: var(--hi-ink);
+  }
+  @media (hover: hover) {
+    .jam:hover {
+      background-size: 100% 70%;
+      color: var(--hi-ink);
+    }
+  }
+  /* Shaka sticker after "Let's jam". Negative block margins keep it from
+     growing the line box; it wobbles when the link is hovered. */
+  .hand {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-left: 0.12em;
+    vertical-align: top;
+    transform-origin: 40% 80%;
+    transition: rotate 500ms var(--ease-out);
+  }
+  .hand img {
+    width: 100%;
+    height: 100%;
+  }
+  .jam:focus-visible .hand {
+    rotate: -14deg;
+  }
+  @media (hover: hover) {
+    .jam:hover .hand {
+      rotate: -14deg;
+    }
+  }
+</style>

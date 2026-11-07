@@ -1,0 +1,154 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import markdown from '../../content/pages/japan-2026.md?raw';
+import { regions } from '../../data/japan';
+---
+
+<Base
+  title="Japan 2026: a photo trip from Hokkaido to Hiroshima · Nathan Streater"
+  description="Photos from a trip through Japan: snow in Hokkaido, Tokyo's streets, Kyoto's temples, Osaka at night, the deer of Nara and Hiroshima."
+  markdown={markdown}
+  mdPath="/life/japan-2026.md"
+  image="/og-japan.jpg"
+  imageAlt="Japan 2026, from Hokkaido to Hiroshima: Tokyo Tower through cherry blossom"
+>
+  <header class="page-head wrap">
+    <a class="back" href="/life"><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg> Life</a>
+    <h1 class="display">Japan 2026</h1>
+    <p class="lede">
+      From snow in Hokkaido to Tokyo's streets, Kyoto's temples, Osaka at night, the deer of Nara and the history of
+      Hiroshima.
+    </p>
+    <nav class="regions" aria-label="Regions">
+      <ul>{regions.map((r) => <li><a href={`#${r.slug}`}>{r.name}</a></li>)}</ul>
+    </nav>
+  </header>
+
+  {
+    regions.map((r, ri) => (
+      <section class="region wrap" id={r.slug} aria-labelledby={`${r.slug}-h`}>
+        <h2 id={`${r.slug}-h`}>
+          {r.name} <span class="count">{r.photos.length} photos</span>
+        </h2>
+        <div class="masonry">
+          {r.photos.map((p, i) => (
+            <Image
+              src={p.src}
+              alt={p.alt}
+              widths={[400, 720, 1080]}
+              sizes="(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 100vw"
+              quality={70}
+              loading={ri === 0 && i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={ri === 0 && i === 0 ? 'high' : undefined}
+            />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <Closing />
+</Base>
+
+<style>
+  .back {
+    display: inline-flex;
+    gap: var(--s-1);
+    margin-bottom: var(--s-3);
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .back:hover {
+      color: var(--ink);
+    }
+  }
+  .regions ul {
+    list-style: none;
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+  }
+  .regions a {
+    display: block;
+    padding: 4px var(--s-2);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    text-decoration: none;
+    transition:
+      background-color 200ms,
+      border-color 200ms;
+  }
+  @media (hover: hover) {
+    .regions a:hover {
+      background: var(--hi-bg);
+      border-color: transparent;
+    }
+  }
+
+  .region {
+    padding-top: var(--s-4);
+    padding-bottom: var(--s-8);
+    scroll-margin-top: var(--s-12);
+    position: relative;
+  }
+  .region::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    right: var(--gutter);
+    border-top: 1px solid var(--rule);
+  }
+  .region h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: var(--t-2xl);
+    line-height: var(--l-2xl);
+    letter-spacing: -0.015em;
+    margin-bottom: var(--s-4);
+  }
+  .count {
+    font-family: var(--sans);
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    letter-spacing: 0;
+    color: var(--ink-2);
+    margin-left: var(--s-1);
+  }
+  .masonry {
+    columns: 1;
+    column-gap: var(--s-2);
+  }
+  .masonry img {
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--s-2);
+    border-radius: var(--s-1);
+    break-inside: avoid;
+    background: var(--paper-2);
+  }
+  @media (min-width: 700px) {
+    .masonry {
+      columns: 2;
+    }
+  }
+  @media (min-width: 900px) {
+    .region {
+      padding-bottom: var(--s-12);
+    }
+  }
+  @media (min-width: 1100px) {
+    .masonry {
+      columns: 3;
+    }
+  }
+</style>

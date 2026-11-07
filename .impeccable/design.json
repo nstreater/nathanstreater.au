@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-07T09:59:43+00:00",
+  "title": "Design System: Nathan Streater",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "light-dark(#f3f5f7, #0e1117)",
+        "tonalRamp": [
+          "oklch(15% 0.003 250)",
+          "oklch(25% 0.003 250)",
+          "oklch(35% 0.004 250)",
+          "oklch(48% 0.005 250)",
+          "oklch(60% 0.006 250)",
+          "oklch(72% 0.005 250)",
+          "oklch(85% 0.003 250)",
+          "oklch(95% 0.003 250)"
+        ]
+      },
+      "paper-night": {
+        "role": "neutral",
+        "displayName": "Cool Paper (night)",
+        "canonical": "light-dark(#f3f5f7, #0e1117)",
+        "tonalRamp": [
+          "oklch(15% 0.003 250)",
+          "oklch(25% 0.003 250)",
+          "oklch(35% 0.004 250)",
+          "oklch(48% 0.005 250)",
+          "oklch(60% 0.006 250)",
+          "oklch(72% 0.005 250)",
+          "oklch(85% 0.003 250)",
+          "oklch(95% 0.003 250)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Shaded Paper",
+        "canonical": "light-dark(#e9edf1, #151a22)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.006 250)",
+          "oklch(35% 0.007 250)",
+          "oklch(48% 0.009 250)",
+          "oklch(60% 0.009 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(85% 0.006 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "paper-2-night": {
+        "role": "neutral",
+        "displayName": "Shaded Paper (night)",
+        "canonical": "light-dark(#e9edf1, #151a22)",
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(25% 0.006 250)",
+          "oklch(35% 0.007 250)",
+          "oklch(48% 0.009 250)",
+          "oklch(60% 0.009 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(85% 0.006 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Blue-Black Ink",
+        "canonical": "light-dark(#13161d, #eceef2)",
+        "tonalRamp": [
+          "oklch(15% 0.006 265)",
+          "oklch(25% 0.008 265)",
+          "oklch(35% 0.011 265)",
+          "oklch(48% 0.013 265)",
+          "oklch(60% 0.014 265)",
+          "oklch(72% 0.011 265)",
+          "oklch(85% 0.008 265)",
+          "oklch(95% 0.006 265)"
+        ]
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Blue-Black Ink (night)",
+        "canonical": "light-dark(#13161d, #eceef2)",
+        "tonalRamp": [
+          "oklch(15% 0.006 265)",
+          "oklch(25% 0.008 265)",
+          "oklch(35% 0.011 265)",
+          "oklch(48% 0.013 265)",
+          "oklch(60% 0.014 265)",
+          "oklch(72% 0.011 265)",
+          "oklch(85% 0.008 265)",
+          "oklch(95% 0.006 265)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "light-dark(#4a505c, #a9b0bc)",
+        "tonalRamp": [
+          "oklch(15% 0.008 262)",
+          "oklch(25% 0.011 262)",
+          "oklch(35% 0.014 262)",
+          "oklch(48% 0.018 262)",
+          "oklch(60% 0.019 262)",
+          "oklch(72% 0.015 262)",
+          "oklch(85% 0.011 262)",
+          "oklch(95% 0.008 262)"
+        ]
+      },
+      "ink-2-night": {
+        "role": "neutral",
+        "displayName": "Pencil (night)",
+        "canonical": "light-dark(#4a505c, #a9b0bc)",
+        "tonalRamp": [
+          "oklch(15% 0.008 262)",
+          "oklch(25% 0.011 262)",
+          "oklch(35% 0.014 262)",
+          "oklch(48% 0.018 262)",
+          "oklch(60% 0.019 262)",
+          "oklch(72% 0.015 262)",
+          "oklch(85% 0.011 262)",
+          "oklch(95% 0.008 262)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "light-dark(#d3d8df, #2a313c)",
+        "tonalRamp": [
+          "oklch(15% 0.005 255)",
+          "oklch(25% 0.007 255)",
+          "oklch(35% 0.009 255)",
+          "oklch(48% 0.011 255)",
+          "oklch(60% 0.011 255)",
+          "oklch(72% 0.009 255)",
+          "oklch(85% 0.007 255)",
+          "oklch(95% 0.005 255)"
+        ]
+      },
+      "rule-night": {
+        "role": "neutral",
+        "displayName": "Hairline (night)",
+        "canonical": "light-dark(#d3d8df, #2a313c)",
+        "tonalRamp": [
+          "oklch(15% 0.005 255)",
+          "oklch(25% 0.007 255)",
+          "oklch(35% 0.009 255)",
+          "oklch(48% 0.011 255)",
+          "oklch(60% 0.011 255)",
+          "oklch(72% 0.009 255)",
+          "oklch(85% 0.007 255)",
+          "oklch(95% 0.005 255)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Ultramarine",
+        "canonical": "light-dark(#2440d8, #93a8ff)",
+        "tonalRamp": [
+          "oklch(15% 0.092 267)",
+          "oklch(25% 0.124 267)",
+          "oklch(35% 0.156 267)",
+          "oklch(48% 0.198 267)",
+          "oklch(60% 0.204 267)",
+          "oklch(72% 0.166 267)",
+          "oklch(85% 0.124 267)",
+          "oklch(95% 0.092 267)"
+        ]
+      },
+      "accent-night": {
+        "role": "primary",
+        "displayName": "Ultramarine (night)",
+        "canonical": "light-dark(#2440d8, #93a8ff)",
+        "tonalRamp": [
+          "oklch(15% 0.092 267)",
+          "oklch(25% 0.124 267)",
+          "oklch(35% 0.156 267)",
+          "oklch(48% 0.198 267)",
+          "oklch(60% 0.204 267)",
+          "oklch(72% 0.166 267)",
+          "oklch(85% 0.124 267)",
+          "oklch(95% 0.092 267)"
+        ]
+      },
+      "hi-ink": {
+        "role": "primary",
+        "displayName": "Highlighter Ink",
+        "canonical": "light-dark(#1d34b8, #c3cdff)",
+        "tonalRamp": [
+          "oklch(15% 0.084 267)",
+          "oklch(25% 0.113 267)",
+          "oklch(35% 0.142 267)",
+          "oklch(48% 0.180 267)",
+          "oklch(60% 0.185 267)",
+          "oklch(72% 0.151 267)",
+          "oklch(85% 0.113 267)",
+          "oklch(95% 0.084 267)"
+        ]
+      },
+      "hi-ink-night": {
+        "role": "primary",
+        "displayName": "Highlighter Ink (night)",
+        "canonical": "light-dark(#1d34b8, #c3cdff)",
+        "tonalRamp": [
+          "oklch(15% 0.084 267)",
+          "oklch(25% 0.113 267)",
+          "oklch(35% 0.142 267)",
+          "oklch(48% 0.180 267)",
+          "oklch(60% 0.185 267)",
+          "oklch(72% 0.151 267)",
+          "oklch(85% 0.113 267)",
+          "oklch(95% 0.084 267)"
+        ]
+      },
+      "hi-bg": {
+        "role": "primary",
+        "displayName": "Ultramarine Highlighter",
+        "canonical": "light-dark(rgb(64 96 255 / 0.2), rgb(110 140 255 / 0.26))",
+        "tonalRamp": [
+          "oklch(15% 0.084 268)",
+          "oklch(25% 0.113 268)",
+          "oklch(35% 0.142 268)",
+          "oklch(48% 0.180 268)",
+          "oklch(60% 0.185 268)",
+          "oklch(72% 0.151 268)",
+          "oklch(85% 0.113 268)",
+          "oklch(95% 0.084 268)"
+        ]
+      },
+      "hi-bg-night": {
+        "role": "primary",
+        "displayName": "Ultramarine Highlighter (night)",
+        "canonical": "light-dark(rgb(64 96 255 / 0.2), rgb(110 140 255 / 0.26))",
+        "tonalRamp": [
+          "oklch(15% 0.084 268)",
+          "oklch(25% 0.113 268)",
+          "oklch(35% 0.142 268)",
+          "oklch(48% 0.180 268)",
+          "oklch(60% 0.185 268)",
+          "oklch(72% 0.151 268)",
+          "oklch(85% 0.113 268)",
+          "oklch(95% 0.084 268)"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Brick",
+        "canonical": "light-dark(#b3361f, #ff9b85)",
+        "tonalRamp": [
+          "oklch(15% 0.071 35)",
+          "oklch(25% 0.096 35)",
+          "oklch(35% 0.121 35)",
+          "oklch(48% 0.153 35)",
+          "oklch(60% 0.158 35)",
+          "oklch(72% 0.128 35)",
+          "oklch(85% 0.096 35)",
+          "oklch(95% 0.071 35)"
+        ]
+      },
+      "error-night": {
+        "role": "error",
+        "displayName": "Brick (night)",
+        "canonical": "light-dark(#b3361f, #ff9b85)",
+        "tonalRamp": [
+          "oklch(15% 0.071 35)",
+          "oklch(25% 0.096 35)",
+          "oklch(35% 0.121 35)",
+          "oklch(48% 0.153 35)",
+          "oklch(60% 0.158 35)",
+          "oklch(72% 0.128 35)",
+          "oklch(85% 0.096 35)",
+          "oklch(95% 0.071 35)"
+        ]
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Glass",
+        "canonical": "light-dark(rgb(243 245 247 / 0.72), rgb(14 17 23 / 0.66))",
+        "tonalRamp": [
+          "oklch(15% 0.003 250)",
+          "oklch(25% 0.003 250)",
+          "oklch(35% 0.004 250)",
+          "oklch(48% 0.005 250)",
+          "oklch(60% 0.006 250)",
+          "oklch(72% 0.005 250)",
+          "oklch(85% 0.003 250)",
+          "oklch(95% 0.003 250)"
+        ]
+      },
+      "glass-strong": {
+        "role": "neutral",
+        "displayName": "Strong Glass",
+        "canonical": "light-dark(rgb(243 245 247 / 0.94), rgb(14 17 23 / 0.94))",
+        "tonalRamp": [
+          "oklch(15% 0.003 250)",
+          "oklch(25% 0.003 250)",
+          "oklch(35% 0.004 250)",
+          "oklch(48% 0.005 250)",
+          "oklch(60% 0.006 250)",
+          "oklch(72% 0.005 250)",
+          "oklch(85% 0.003 250)",
+          "oklch(95% 0.003 250)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headlines and the closing 'Let's jam' at 80/80 from 1280px."
+      },
+      "display-md": {
+        "displayName": "Display (tablet)",
+        "purpose": "Display step from 760px: 64/64."
+      },
+      "display-sm": {
+        "displayName": "Display (phone)",
+        "purpose": "Display step below 760px: 40/48."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Region headings inside a page."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The big serif sentence opening a ruled row, from 900px."
+      },
+      "statement-sm": {
+        "displayName": "Statement (phone)",
+        "purpose": "Statement step below 900px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Serif list terms."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Paragraph under a page headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, usually in Pencil."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Row labels, box headings, form labels."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Nav links, dates, detail lines, captions, footer."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Tooltips, notes, Currently keys. 12px on a 16px line, the one exception."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Agent view Markdown only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 8px 28px -10px var(--shadow-colour)",
+        "purpose": "Glass chrome only: nav pill, tools pill, tooltips, theme menu, mobile panel. --shadow-colour is light-dark(rgb(19 22 29 / 0.22), rgb(0 0 0 / 0.6))."
+      },
+      {
+        "name": "lift",
+        "value": "0 2px 8px -2px var(--shadow-colour)",
+        "purpose": "Small thumbnails inside the Currently box."
+      },
+      {
+        "name": "glass-edge",
+        "value": "inset 0 0 0 1px var(--glass-edge)",
+        "purpose": "1px inner edge paired with float on every glass surface."
+      },
+      {
+        "name": "glass-material",
+        "value": "backdrop-filter: blur(18px) saturate(1.6)",
+        "purpose": "Glass pills and poppers. The tools pill draws it on ::before."
+      },
+      {
+        "name": "nav-veil",
+        "value": "four stacked backdrop-filter layers blur(8px) / 4px / 2px / 1px, each masked into the next, over 80px, plus a fading paper wash",
+        "purpose": "Progressive blur under the fixed nav. Nothing at or above the nav may create a backdrop root."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--accent); outline-offset: 3px",
+        "purpose": "Global keyboard focus. Fields use border Ultramarine + 0 0 0 3px var(--hi-bg)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for every transition and the swipe."
+      },
+      {
+        "name": "spring",
+        "value": "linear(0, 0.01, 0.04 2.5%, 0.16 6%, 0.5 14%, 0.79 22%, 0.96 30%, 1.04 37%, 1.06 42%, 1.05 48%, 1.02 58%, 1 70%, 0.995 80%, 1)",
+        "purpose": "Nav highlighter pill slide, 720ms via Web Animations; about 6% overshoot. Jumps under reduced motion."
+      },
+      {
+        "name": "swipe",
+        "value": "background-size 0% -> 100% 78%, 900ms ease-out, 300ms delay",
+        "purpose": "The page's one resting highlighter swipe draws in."
+      },
+      {
+        "name": "pop",
+        "value": "scale 0.6 -> 1, opacity 0 -> 1, 900ms ease-out, 200ms delay",
+        "purpose": "Home sticker entrance."
+      },
+      {
+        "name": "link-flood",
+        "value": "background-size 420ms ease-out, color 200ms",
+        "purpose": "Arrow-link highlighter underline floods on hover; arrow nudges 4px."
+      },
+      {
+        "name": "popper",
+        "value": "opacity 160ms, translate 260ms ease-out",
+        "purpose": "Tooltips and theme menu."
+      },
+      {
+        "name": "color",
+        "value": "200ms",
+        "purpose": "Colour and background state changes."
+      },
+      {
+        "name": "press",
+        "value": "scale 0.96-0.97, 160ms ease-out",
+        "purpose": "Active press on nav links and primary button."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 1ms; still-frame sticker PNGs; nav pill jumps",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "logos-ways",
+        "value": "700px"
+      },
+      {
+        "name": "nav-desktop",
+        "value": "720px"
+      },
+      {
+        "name": "tablet",
+        "value": "760px"
+      },
+      {
+        "name": "row-grid",
+        "value": "900px"
+      },
+      {
+        "name": "contact-split",
+        "value": "1000px"
+      },
+      {
+        "name": "wide-gutter",
+        "value": "1100px"
+      },
+      {
+        "name": "display-max",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled pill for the one action on a form (Send).",
+      "html": "<button class=\"ds-btn-primary\">Send it</button>",
+      "css": ".ds-btn-primary{font:600 1rem/1.5rem var(--sans);color:var(--paper);background:var(--ink);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;transition:background-color 200ms,scale 160ms var(--ease-out)}.ds-btn-primary:hover{background:var(--accent)}.ds-btn-primary:active{scale:.97}.ds-btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "refersTo": "go",
+      "description": "Every 'See ...' action: bold label, 2px highlighter underline that floods on hover, drawn SVG arrow.",
+      "html": "<a class=\"ds-go\" href=\"#\">See my full experience <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\" style=\"fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-go{display:inline-flex;align-items:baseline;gap:8px;font:600 1rem/1.5rem var(--sans);text-decoration:none;color:var(--ink);background-image:linear-gradient(var(--hi-bg),var(--hi-bg));background-repeat:no-repeat;background-position:0 100%;background-size:100% 2px;padding-bottom:2px;transition:background-size 420ms var(--ease-out),color 200ms}.ds-go svg{align-self:center;transition:transform 420ms var(--ease-out)}@media (hover:hover){.ds-go:hover{background-size:100% 100%;color:var(--hi-ink)}.ds-go:hover svg{transform:translateX(4px)}}.ds-go:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Highlighter Swipe",
+      "kind": "custom",
+      "refersTo": "hl",
+      "description": "The one resting swipe per page, inside a display headline.",
+      "html": "<h1 class=\"ds-display\">I'm at my best on <span class=\"ds-hl\">messy problems</span>.</h1>",
+      "css": ".ds-display{font-family:var(--serif);font-weight:500;font-size:4rem;line-height:4rem;letter-spacing:-.025em;color:var(--ink);margin:0}.ds-hl{color:var(--hi-ink);background-image:linear-gradient(var(--hi-bg),var(--hi-bg));background-repeat:no-repeat;background-position:0 62%;background-size:100% 78%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.06em;margin-inline:-.06em;animation:ds-swipe 900ms var(--ease-out) 300ms backwards}@keyframes ds-swipe{from{background-size:0% 78%}}@media (prefers-reduced-motion:reduce){.ds-hl{animation:none}}"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating glass pill; the current section sits on a highlighter pill.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Work</a><a href=\"#\">Life</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:inline-flex;padding:4px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--glass-edge),var(--shadow)}.ds-nav a{display:block;padding:4px 16px;border-radius:999px;font:400 .875rem/1.5rem var(--sans);color:var(--ink-2);text-decoration:none;transition:color 200ms,background-color 200ms,scale 160ms var(--ease-out)}@media (hover:hover){.ds-nav a:hover{color:var(--ink)}.ds-nav a:not([aria-current]):hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}.ds-nav a[aria-current=page]{background:var(--hi-bg);color:var(--hi-ink)}.ds-nav a:active{scale:.96}.ds-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Hairline field on paper; focus turns the border Ultramarine with a highlighter halo.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field{display:grid;gap:8px;font:600 .875rem/1.5rem var(--sans);color:var(--ink)}.ds-input{font:400 1rem/1.5rem var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;min-height:48px;transition:border-color 200ms,box-shadow 200ms}.ds-input:hover{border-color:var(--ink-2)}.ds-input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--hi-bg)}.ds-input[aria-invalid=true]{border-color:var(--error)}"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "choice-chip",
+      "description": "Contact intents; selected fills with ink.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-i\" checked><span>Partner</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-i\"><span>Support</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-i\"><span>Say hello</span></label></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{cursor:pointer;font:400 1rem/1.5rem var(--sans);color:var(--ink)}.ds-chip input{position:absolute;opacity:0}.ds-chip span{display:block;padding:8px 16px;border:1px solid var(--rule);border-radius:999px;transition:background-color 200ms,border-color 200ms,color 200ms}.ds-chip:hover span{border-color:var(--ink-2)}.ds-chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}.ds-chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Ruled Row",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "The page grammar: hairline, label in the left margin, serif statement and Pencil body on the right.",
+      "html": "<section class=\"ds-row\"><h2>How I work</h2><div class=\"ds-body\"><p class=\"ds-big\">Build things people find <em>useful</em> and <em>love using</em>.</p><p class=\"ds-text\">I test with real people, often.</p></div></section>",
+      "css": ".ds-row{display:grid;grid-template-columns:1fr 3fr;gap:32px;padding:32px 0 64px;border-top:1px solid var(--rule)}.ds-row h2{margin:0;padding-top:8px;font:600 .875rem/1.5rem var(--sans);color:var(--ink)}.ds-body{display:grid;gap:24px}.ds-big{margin:0;font-family:var(--serif);font-weight:450;font-size:2rem;line-height:2.5rem;letter-spacing:-.01em;max-width:85%;color:var(--ink)}.ds-text{margin:0;font:400 1rem/1.5rem var(--sans);color:var(--ink-2);max-width:75%}"
+    },
+    {
+      "name": "Hairline Box with Stacked List",
+      "kind": "card",
+      "refersTo": "hairline-box",
+      "description": "The one box per page; title-plus-detail items stack, never two columns.",
+      "html": "<div class=\"ds-box\"><h3>Education</h3><ul><li><span>UX Design</span><span class=\"ds-detail\">General Assembly</span></li><li><span>Diploma of Design and Communication</span><span class=\"ds-detail\">Enmore Design Centre</span></li></ul></div>",
+      "css": ".ds-box{border:1px solid var(--rule);border-radius:16px;padding:24px;color:var(--ink);font:400 1rem/1.5rem var(--sans)}.ds-box h3{margin:0 0 8px;font:600 .875rem/1.5rem var(--sans)}.ds-box ul{list-style:none;margin:0;padding:0}.ds-box li{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.ds-box li:last-child{border-bottom:0}.ds-detail{font-size:.875rem;line-height:1.5rem;color:var(--ink-2);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Glass Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "Popper under the Human/Agent toggles.",
+      "html": "<span class=\"ds-tip\">Agent view: this page as plain Markdown, for AI tools</span>",
+      "css": ".ds-tip{display:inline-block;max-width:208px;padding:8px 12px;border-radius:12px;background:var(--glass-strong);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--glass-edge),var(--shadow);color:var(--ink);font:400 .75rem/1rem var(--sans);text-align:center}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Notebook",
+    "overview": "A design leader's notebook page that says hello. The page is cool paper white, the writing is blue-black ink, and there is exactly one ultramarine highlighter in the pencil case. A big warm serif carries the voice; a plain grotesk carries the facts. Hairline rules divide the page into rows the way a ruled notebook does, and the only warmth of colour comes from Nathan's own crayon stickers (Nathan throwing a shaka, Bindi the dog, the shaka hand).\n\nDensity is low and editorial: wide margins, one idea per ruled row, a small label in the left margin and a statement on the right. The chrome floats: a glass nav pill and a glass tools pill hover over the page under a progressive blur, so the notebook itself stays edge to edge. Dark mode is the same notebook at night: night-ink ground, ink lifted to near white, the highlighter lifted to a periwinkle so it still reads as the one bright mark.\n\nConfirmed rejections: no headshot split hero, no logo-card grid, no cream-plus-terracotta palette. Voice and content rules live in `TONE.md`; this file is visual only.",
+    "keyCharacteristics": [
+      "Cool paper ground, blue-black ink, a single ultramarine highlighter accent.",
+      "Brygada 1918 serif (with true italics) for voice; Schibsted Grotesk for facts and controls.",
+      "Everything on an 8px grid, set in fixed type steps, never fluid clamps.",
+      "Hairline-ruled rows; at most one hairline box per page.",
+      "Floating glass pills over a four-layer progressive blur.",
+      "Crayon stickers are the only illustration and the only orange."
+    ],
+    "rules": [
+      {
+        "name": "The One Swipe Rule",
+        "body": "One static highlighter swipe per page, on the phrase that matters most (Home: \"messy problems\"; Life: \"lens\"). Interactive fills on hover and active states are the same pen, but no second resting swipe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selection Is Not The Pen Rule",
+        "body": "`::selection` is an ink/paper inversion. It never uses the highlighter, so selected text can't be mistaken for an authored swipe.",
+        "section": "colors"
+      },
+      {
+        "name": "The Crayon Belongs To The Stickers Rule",
+        "body": "Orange exists only inside Nathan's crayon sticker rasters. No UI element, border or text is ever orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Type Step Rule",
+        "body": "Type moves between fixed steps at breakpoints (40, 64, 80; 24, 32). Never a fluid `clamp()`.",
+        "section": "typography"
+      },
+      {
+        "name": "The 80px Ceiling Rule",
+        "body": "No text on the site is larger than 80px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Share-Of-Column Rule",
+        "body": "Text width is a percentage of its container (80% display, 85% statement, 75% body, 60% lede). Never a `ch` measure.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clear Sky Rule",
+        "body": "Nothing at or above the nav may create a backdrop root: no `filter`, `opacity`, `mask`, `backdrop-filter` or `view-transition-name` on the nav bar or the tools pill itself. The tools pill draws its glass on `::before` so nested poppers can still blur the page.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Shadows belong to floating chrome. Page content separates with hairlines and the one tonal band, never with cards and shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Box Rule",
+        "body": "At most one hairline box per page (Currently on Home, the paired lists on Work, the form on Contact). Everything else is ruled rows.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep every size, line height and gap on the 8px scale; 12px type on a 16px line is the only exception.",
+      "Do step type at breakpoints (40, 64, 80px display) and cap any text at 80px.",
+      "Do set text width as a percentage of its container.",
+      "Do use one resting highlighter swipe per page, on the phrase that carries the page.",
+      "Do mark the active nav section with the sliding highlighter pill, and active mobile menu rows with highlighter background, bold Highlighter Ink label and a tick.",
+      "Do stack title-plus-detail lists: title, then a quieter 14px Pencil line.",
+      "Do gate hover effects behind `@media (hover: hover)`.",
+      "Do draw every arrow and icon as an inline SVG stroke.",
+      "Do honour reduced motion: no animation, still-frame stickers, the nav pill jumps."
+    ],
+    "donts": [
+      "Don't use a fluid `clamp()` for type or a `ch` measure for widths.",
+      "Don't use the highlighter for `::selection`; selection is an ink/paper inversion.",
+      "Don't use Unicode glyphs or emoji as icons; the shaka on the site is a sticker image.",
+      "Don't put a filter, opacity, mask, backdrop-filter or view-transition-name on the nav bar or tools pill.",
+      "Don't add a career chart, month grid or staircase to Work.",
+      "Don't lay a title and its detail out in two columns.",
+      "Don't show a row label above a big statement below 900px.",
+      "Don't introduce orange, cream or terracotta outside the stickers.",
+      "Don't add shadows or cards to page content, or more than one hairline box per page."
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+# Nathan Streater
+
+> Nathan Streater is Head of Design and Product at Coles in Sydney. He leads Design across Coles' digital products, and Product for AI and search, with a team of around 50 across Design and Product. He has spent 15 years designing for retail, e-commerce, sport, local government and household brands, and he's at his best on messy problems.
+
+Every page on this site has a plain Markdown version, linked below.
+
+## What he's built
+
+- Redesigned the Coles app and the Coles website, bringing content and shopping from two old sites into one, and built a new design system for Coles.
+- Westfield Direct: a proof of concept built in 3 weeks during the 2020 lockdown, then a scalable click and collect and delivery marketplace on a greenfield tech stack within 12 months.
+- The TAB app, redesigned across iOS, iPadOS and Android, with usability testing every fortnight. Grew a team of 10 designers at Tabcorp.
+- Agency work for Telstra, Optus, Event Cinemas, Budget and Penrith City Council at Alpha Salmon (now part of WPP).
+
+## How he works
+
+- Side by side: works alongside teams and stakeholders, balancing what customers need with what the business needs.
+- Make sense of it: when the path isn't clear, helps everyone see the problem the same way.
+- Ship, then learn: gets something real in front of customers and improves it.
+- Close to customers: tests with real people, often.
+
+## Pages
+
+- [Home](https://nathanstreater.au/index.md): who Nathan is, how he leads and works
+- [Work](https://nathanstreater.au/work.md): every role and date from 2012 to now, teaching, recognition and education
+- [Life](https://nathanstreater.au/life.md): photography (light painting and long exposures) and life outside work
+- [Japan 2026](https://nathanstreater.au/life/japan-2026.md): a photo trip through Hokkaido, Tokyo, Kyoto, Osaka, Nara and Katsuoji, and Hiroshima
+- [Contact](https://nathanstreater.au/contact.md): how to reach Nathan
+
+## Contact
+
+Get support on a messy problem, building a team or a next step in design; or partner, invite him onto a panel, or just say hello: https://nathanstreater.au/contact

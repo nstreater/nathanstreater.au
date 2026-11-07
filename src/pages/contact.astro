@@ -1,0 +1,458 @@
+---
+import Base from '../layouts/Base.astro';
+import markdown from '../content/pages/contact.md?raw';
+
+// Netlify Forms picks this form up at deploy time (data-netlify) and takes the POST.
+// In local dev there's no Netlify, so "Send it" opens the visitor's email app instead.
+const FORM_ENDPOINT = import.meta.env.PROD ? '/' : '';
+// Local dev only: with no Netlify behind the site, "Send it" opens an email app instead.
+// The address lives in a private .env (DEV_MAILTO=...), never in the source or the live page.
+const DEV_MAILTO = import.meta.env.DEV ? (import.meta.env.DEV_MAILTO ?? '') : '';
+
+const profiles = [
+  ['LinkedIn', 'https://www.linkedin.com/in/nathanstreater'],
+  ['Instagram', 'https://www.instagram.com/nathan_streater'],
+  ['Dribbble', 'https://dribbble.com/nathanstreater'],
+  ['Medium', 'https://medium.com/@nathanstreater'],
+  ['500px', 'https://500px.com/inbetweengalaxies'],
+  ['Pinterest', 'https://au.pinterest.com/nathanstreater2230/'],
+];
+---
+
+<Base
+  title="Contact · Nathan Streater"
+  description="Stuck on a messy problem, building a team, or working out your next step in design? Looking to partner or need a panellist? Let's jam."
+  markdown={markdown}
+  mdPath="/contact.md"
+>
+  <div class="contact wrap">
+    <header class="intro">
+      <h1 class="display">
+        Let's <span class="hl swipe">jam</span><picture class="hand">
+          <source srcset="/stickers/shaka-still.png" media="(prefers-reduced-motion: reduce)" />
+          <img src="/stickers/shaka.webp" width="192" height="192" alt="(shaka)" />
+        </picture>
+      </h1>
+      <p class="lede">
+        Stuck on a messy problem, building a team, or working out your next step in design? Happy to help where I can.
+      </p>
+      <p class="lede">
+        Looking to partner, need a panellist, or no agenda at all? Hit me up and walk me through what you're working on.
+      </p>
+
+      <div class="elsewhere">
+        <h2>Elsewhere</h2>
+        <ul>
+          {
+            profiles.map(([name, href]) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener">
+                  {name}
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </header>
+
+    <form
+      class="form"
+      name="contact"
+      method="post"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      data-endpoint={FORM_ENDPOINT}
+      data-dev-mailto={DEV_MAILTO || undefined}
+      novalidate
+    >
+      <input type="hidden" name="form-name" value="contact" />
+      <p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <p class="req">All fields are required.</p>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required />
+        <p class="err" id="f-name-err" hidden>Add your name so I know who I'm talking to.</p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required />
+        <p class="err" id="f-email-err" hidden data-empty="Add an email address so I can reply." data-bad="That email address doesn't look right. Check it and try again.">Add an email address so I can reply.</p>
+      </div>
+      <fieldset class="field">
+        <legend>What's it about?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="topic" value="Need support" checked /><span>Need support</span></label>
+          <label class="choice"><input type="radio" name="topic" value="Just wanna jam" /><span>Just wanna jam</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" rows="6" required></textarea>
+        <p class="err" id="f-msg-err" hidden>Add a message so I know what it's about.</p>
+      </div>
+      <div class="actions">
+        <button type="submit" class="send">Send it</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="sent" tabindex="-1" role="status" hidden>
+      <p class="sent-title">Got it, thanks. I'll be in touch.</p>
+      <button type="button" class="again">Send another message</button>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--s-8);
+    padding-top: var(--s-16);
+    padding-bottom: var(--s-12);
+  }
+  @media (min-width: 760px) {
+    .contact {
+      padding-top: var(--s-20);
+    }
+  }
+  @media (min-width: 1000px) {
+    .contact {
+      grid-template-columns: 5fr 4fr;
+      gap: var(--s-12);
+      align-items: start;
+      padding-bottom: var(--s-16);
+    }
+  }
+  .intro {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+  }
+  .intro .display {
+    margin-bottom: var(--s-1);
+  }
+  .hand {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-left: 0.12em;
+    vertical-align: top;
+  }
+  .hand img {
+    width: 100%;
+    height: 100%;
+  }
+  .elsewhere {
+    margin-top: var(--s-3);
+  }
+  /* Same section-heading style as Work and Life: 20/32, 700 */
+  .elsewhere h2 {
+    font-size: var(--t-lg);
+    line-height: var(--l-lg);
+    font-weight: 700;
+    margin-bottom: var(--s-1);
+  }
+  .elsewhere ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-3);
+  }
+  .elsewhere a {
+    color: var(--ink-2);
+    text-decoration-color: var(--rule);
+    transition: color 200ms, text-decoration-color 200ms;
+  }
+  @media (hover: hover) {
+    /* Utility links: highlighter ink on hover, no box (the box is for action links) */
+    .elsewhere a:hover {
+      color: var(--hi-ink);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  /* ---------- Form ---------- */
+  .form {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-3);
+    border: 1px solid var(--rule);
+    border-radius: var(--s-2);
+  }
+  @media (min-width: 760px) {
+    .form {
+      padding: var(--s-4);
+    }
+  }
+  .field {
+    display: grid;
+    gap: var(--s-1);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  label,
+  legend {
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    font-weight: 600;
+    padding: 0;
+  }
+  legend {
+    margin-bottom: var(--s-1);
+  }
+  input[type='text'],
+  input[type='email'],
+  textarea {
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--s-1);
+    padding: var(--s-1) 12px;
+    min-height: var(--s-6);
+    transition:
+      border-color 200ms,
+      box-shadow 200ms;
+  }
+  textarea {
+    resize: vertical;
+    line-height: var(--l-md);
+  }
+  @media (hover: hover) {
+    input:hover,
+    textarea:hover {
+      border-color: var(--ink-2);
+    }
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--hi-bg);
+  }
+  /* Same specificity as the base field rules, so the error border wins on every field */
+  input[type='text'][aria-invalid='true'],
+  input[type='email'][aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+  input[aria-invalid='true']:focus-visible,
+  textarea[aria-invalid='true']:focus-visible {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 22%, transparent);
+  }
+  .err {
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--error);
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+  }
+  .choice {
+    font-weight: 400;
+    cursor: pointer;
+  }
+  .choice input {
+    position: absolute;
+    opacity: 0;
+  }
+  .choice span {
+    display: block;
+    padding: var(--s-1) var(--s-2);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      color 200ms;
+  }
+  @media (hover: hover) {
+    .choice:hover span {
+      border-color: var(--ink-2);
+    }
+  }
+  .choice input:checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .choice input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .req {
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--ink-2);
+  }
+  /* Success: the form is replaced by a clear confirmation */
+  .sent {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-2);
+    padding: var(--s-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--s-2);
+    align-self: start;
+  }
+  .sent[hidden],
+  .form[hidden] {
+    display: none;
+  }
+  .sent:focus {
+    outline: none;
+  }
+  .sent-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: var(--t-2xl);
+    line-height: var(--l-2xl);
+    letter-spacing: -0.015em;
+  }
+  .again {
+    font: 600 var(--t-md) / var(--l-md) var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.22em;
+  }
+  @media (hover: hover) {
+    .again:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  .status.is-error {
+    color: var(--error);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .send {
+    font: 600 var(--t-md) / var(--l-md) var(--sans);
+    color: var(--paper);
+    background: var(--ink);
+    border: 0;
+    border-radius: 999px;
+    padding: 12px var(--s-3);
+    cursor: pointer;
+    transition:
+      background-color 200ms,
+      scale 160ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .send:hover {
+      background: var(--accent);
+    }
+  }
+  .send:active {
+    scale: 0.97;
+  }
+  .send[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .status {
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--ink-2);
+  }
+</style>
+
+<script>
+  function bindForm() {
+    const form = document.querySelector<HTMLFormElement>('form.form');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const send = form.querySelector<HTMLButtonElement>('.send')!;
+    const sent = document.querySelector<HTMLElement>('.sent')!;
+    sent.querySelector('.again')?.addEventListener('click', () => {
+      sent.hidden = true;
+      form.hidden = false;
+      (document.getElementById('f-name') as HTMLInputElement)?.focus();
+    });
+    const fields: [string, string][] = [
+      ['f-name', 'f-name-err'],
+      ['f-email', 'f-email-err'],
+      ['f-msg', 'f-msg-err'],
+    ];
+
+    const check = () => {
+      let first: HTMLElement | null = null;
+      for (const [id, errId] of fields) {
+        const el = document.getElementById(id) as HTMLInputElement;
+        const err = document.getElementById(errId)!;
+        const empty = el.value.trim() === '';
+        const ok = !empty && el.checkValidity();
+        // Say which problem it is: missing, or present but malformed
+        if (err.dataset.empty) err.textContent = (empty ? err.dataset.empty : err.dataset.bad) ?? '';
+        el.setAttribute('aria-invalid', String(!ok));
+        if (!ok) el.setAttribute('aria-describedby', errId);
+        else el.removeAttribute('aria-describedby');
+        err.hidden = ok;
+        if (!ok && !first) first = el;
+      }
+      first?.focus();
+      return !first;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.classList.remove('is-error');
+      if (!check()) return;
+      const data = new FormData(form);
+      const endpoint = form.dataset.endpoint;
+
+      if (!endpoint) {
+        const subject = encodeURIComponent(`${data.get('topic')}: ${data.get('name')}`);
+        const body = encodeURIComponent(`${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`);
+        const to = form.dataset.devMailto;
+        if (to) location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+        return;
+      }
+
+      send.disabled = true;
+      send.textContent = 'Sending…';
+      try {
+        // Netlify Forms expects a URL-encoded body
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+          // Don't hang on a slow or dead connection
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        // Swap the form for a clear confirmation and move focus to it (screen readers announce it)
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();
+      } catch {
+        status.classList.add('is-error');
+        status.textContent = "That didn't send. Try again, or message me on LinkedIn.";
+      } finally {
+        send.disabled = false;
+        send.textContent = 'Send it';
+      }
+    });
+  }
+  document.addEventListener('astro:page-load', bindForm);
+</script>

@@ -1,0 +1,80 @@
+<div class="ink" aria-hidden="true" transition:persist="ink-cursor"></div>
+
+<style>
+  /* A dab of highlighter ink that trails the pointer. The real cursor stays
+     visible; this only adds to it. Fine pointers only. */
+  .ink {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ink {
+      display: block;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 60;
+      width: var(--s-4);
+      height: var(--s-4);
+      margin: calc(var(--s-2) * -1) 0 0 calc(var(--s-2) * -1);
+      border-radius: 50%;
+      background: var(--hi-bg);
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        width 380ms var(--ease-out),
+        height 380ms var(--ease-out),
+        margin 380ms var(--ease-out),
+        opacity 240ms,
+        scale 160ms var(--ease-out);
+      will-change: translate;
+    }
+    .ink.on {
+      opacity: 1;
+    }
+    .ink.over {
+      width: var(--s-8);
+      height: var(--s-8);
+      margin: calc(var(--s-4) * -1) 0 0 calc(var(--s-4) * -1);
+    }
+    .ink.down {
+      scale: 0.8;
+    }
+  }
+</style>
+
+<script>
+  const ink = document.querySelector<HTMLElement>('.ink');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (ink && fine.matches && !ink.dataset.ready) {
+    ink.dataset.ready = '1';
+    let x = -100,
+      y = -100,
+      cx = x,
+      cy = y,
+      raf = 0;
+
+    const tick = () => {
+      const k = still.matches ? 1 : 0.2;
+      cx += (x - cx) * k;
+      cy += (y - cy) * k;
+      // Position with `translate`, not `transform`: the press-down `scale`
+      // would otherwise scale the position too and fling the dot across the screen.
+      ink.style.translate = `${cx}px ${cy}px`;
+      raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.1 ? requestAnimationFrame(tick) : 0;
+    };
+
+    addEventListener('pointermove', (e) => {
+      x = e.clientX;
+      y = e.clientY;
+      ink.classList.add('on');
+      const hit = (e.target as Element).closest('a, button, [role="button"], summary, label');
+      ink.classList.toggle('over', !!hit);
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    addEventListener('pointerdown', () => ink.classList.add('down'));
+    addEventListener('pointerup', () => ink.classList.remove('down'));
+    document.documentElement.addEventListener('pointerleave', () => ink.classList.remove('on'));
+  }
+</script>

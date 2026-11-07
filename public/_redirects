@@ -1,0 +1,8 @@
+# Old Squarespace URLs -> new pages (301 = permanent; passes visitors and search ranking).
+# Checked against the live Squarespace sitemap and every link on its pages, 7 Nov 2026.
+# Netlify matches these with or without a trailing slash.
+/home         /                  301
+/experience   /work              301
+/photography  /life              301
+/japan-2026   /life/japan-2026   301
+/cart         /                  301

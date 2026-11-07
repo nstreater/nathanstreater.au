@@ -1,0 +1,240 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import markdown from '../content/pages/work.md?raw';
+import { roles, range, type Org } from '../data/career';
+
+const rolesFor = (org: Org) => roles.filter((r) => r.org === org).reverse();
+const lines = (org: Org) => rolesFor(org).map((r) => ({ title: r.title, when: range(r.start, r.end) }));
+
+const awards = [
+  ['Functional Grad Sponsor, Coles', 'Nov 2025 – Nov 2026'],
+  ['Employee of the Year, Coles Digital', '2023'],
+  ['Employee of the Year runner up, Coles Group', '2023'],
+  ['High Performer, STW Group', '2014'],
+];
+const education = [
+  ['Cert IV in Frontline Management', 'Australian Institute of Management'],
+  ['User Experience Design', 'General Assembly'],
+  ['Front End Development', 'Enmore Design Centre'],
+  ['Diploma of Design and Communication', 'Enmore Design Centre'],
+];
+---
+
+<Base
+  title="Work and experience · Nathan Streater"
+  description="Where I've worked, and what we built: the Coles app and website, Westfield Direct from lockdown proof of concept to platform, and the TAB app."
+  markdown={markdown}
+  mdPath="/work.md"
+>
+  <header class="page-head wrap">
+    <h1 class="display">Where I've <span class="hl swipe">worked</span>, and what we <span class="hl swipe later">built</span>.</h1>
+  </header>
+
+  <section class="row wrap" aria-labelledby="coles-h">
+    <h2 id="coles-h" class="row-heading">Coles</h2>
+    <div class="body">
+      <ul class="roles">{lines('coles').map((l) => <li><span>{l.title}</span><span class="when">{l.when}</span></li>)}</ul>
+      <p class="big">
+        I lead Design across Coles' digital products, and Product for AI and search. These days that's a team of around 50
+        across Design and Product.
+      </p>
+      <p class="text">
+        We've redesigned the Coles app and website, bringing content and commerce from two old sites into one.
+        We've also built a new design system all the while growing a product that helps Aussies shop and live happier and healthier lives.
+      </p>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="wf-h">
+    <h2 id="wf-h" class="row-heading">Westfield <span class="sub">Scentre Group</span></h2>
+    <div class="body">
+      <article class="role">
+        <ul class="roles"><li><span>Lead Product Designer, Westfield Direct</span><span class="when">Jan 2020 – Sep 2021</span></li></ul>
+        <p class="text">
+          In the 2020 lockdown, we built a Westfield Direct proof of concept in 3 weeks. Food retailers could keep trading, and
+          customers collected their orders from the safety of their car. That gave Westfield the confidence to build the real
+          thing: a scalable click and collect and delivery marketplace, on a greenfield tech stack, within 12 months.
+        </p>
+        <p class="text">
+          I designed the end-to-end customer experience, working with strategy, product, marketing and operations. I also
+          designed the tools for centre staff and retailers, because the operations had to work for the customer experience
+          to work.
+        </p>
+      </article>
+      <article class="role">
+        <ul class="roles"><li><span>Strategic Designer, Boston Consulting Group Digital Ventures (secondment)</span><span class="when">Apr 2019 – Jul 2019</span></li></ul>
+        <p class="text">
+          A 4-month secondment exploring new ventures for Scentre Group. I ran ethnographic research and interviews,
+          synthesised what we heard, defined value propositions, then tested them with landing pages to work out customer
+          acquisition cost. Several of the ventures went on to launch.
+        </p>
+      </article>
+      <article class="role">
+        <ul class="roles"><li><span>Senior Product Designer</span><span class="when">Oct 2017 – Dec 2019</span></li></ul>
+        <p class="text">
+          I took Fjord's visual concepts for the new Westfield website and built it with our engineers in 6 months, the first
+          step in a 3-year customer strategy. I shaped the content model for the CMS and asset library so centre teams could
+          publish their own offers and events, and ran usability testing throughout, from formal sessions to quick guerrilla
+          tests.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="tab-h">
+    <h2 id="tab-h" class="row-heading">Tabcorp</h2>
+    <div class="body">
+      <ul class="roles">{lines('tabcorp').map((l) => <li><span>{l.title}</span><span class="when">{l.when}</span></li>)}</ul>
+      <p class="text">
+        I led the redesign of the TAB app across iOS, iPadOS and Android. We designed it around a 3-year strategy, so the information architecture, content and templates would hold up as the
+        product grew. We tested with customers every fortnight.
+      </p>
+      <p class="text">
+        As UX Design Lead, I grew a team of 10 designers across TAB, Luxbet and Keno, plus new ventures in the UK under
+        SunBets. We set up design standards, accessibility standards and a design system across web and native apps, and I
+        worked with the Head of Product to choose where the products went next.
+      </p>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="as-h">
+    <h2 id="as-h" class="row-heading">Alpha Salmon <span class="sub">now part of WPP</span></h2>
+    <div class="body">
+      <ul class="roles">{lines('alpha').map((l) => <li><span>{l.title}</span><span class="when">{l.when}</span></li>)}</ul>
+      <p class="text">
+        Agency work for Telstra, Optus, Event Cinemas, Budget and Penrith City Council: responsive websites, native apps and
+        custom builds, for customers and businesses. I introduced UX practices to the studio, and brought clients into the
+        design process instead of presenting to them at the end.
+      </p>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="teach-h">
+    <h2 id="teach-h" class="row-heading">Teaching</h2>
+    <div class="body">
+      <ul class="roles">
+        <li><span>Academy Xi</span><span class="when">May 2018 – Apr 2019</span></li>
+        <li><span>General Assembly</span><span class="when">Dec 2013 – Nov 2014</span></li>
+      </ul>
+      <p class="text">
+        I've taught UX design part-time to people changing careers or levelling up. At Academy Xi, I rewrote parts of the
+        course around real work from Australian brands, and helped students choose projects and build their portfolios.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="duo">
+      <div>
+        <h2>Also</h2>
+        <ul class="plain">{awards.map(([a, b]) => <li><span class="what">{a}</span><span class="detail">{b}</span></li>)}</ul>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <ul class="plain">{education.map(([a, b]) => <li><span class="what">{a}</span><span class="detail">{b}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</Base>
+
+<style>
+  /* ---------- Role write-ups ---------- */
+  .row > h2 .sub {
+    display: block;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    letter-spacing: 0;
+    color: var(--ink-2);
+  }
+  .roles,
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+  .roles li,
+  .plain li {
+    padding-block: var(--s-1);
+    border-bottom: 1px solid var(--rule);
+  }
+  /* Stacked: title, then dates on a quieter line. No collisions at any width. */
+  .roles li {
+    display: grid;
+    padding-block: 12px;
+  }
+  .roles .when {
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    white-space: normal;
+  }
+  .when {
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .role {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+    width: 100%;
+  }
+  .role + .role {
+    margin-top: var(--s-5);
+  }
+
+  /* ---------- Also + Education: two lists, one hairline box ---------- */
+  .duo {
+    display: grid;
+    border: 1px solid var(--rule);
+    border-radius: var(--s-2);
+  }
+  .duo > div {
+    padding: var(--s-3);
+  }
+  .duo > div + div {
+    border-top: 1px solid var(--rule);
+  }
+  /* Same heading style as the employer names: 20/32, 700 */
+  .duo h2 {
+    font-size: var(--t-lg);
+    line-height: var(--l-lg);
+    font-weight: 700;
+    margin-bottom: var(--s-1);
+  }
+  /* Stacked: title, then a quieter detail line (date or provider).
+     Never collides, whatever the length of either. */
+  .plain li {
+    display: grid;
+    gap: 0;
+    justify-content: start;
+    padding-block: 12px;
+  }
+  .plain .detail {
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .plain li:last-child {
+    border-bottom: 0;
+  }
+  @media (min-width: 900px) {
+    .duo {
+      grid-template-columns: 1fr 1fr;
+    }
+    .duo > div {
+      padding: var(--s-4);
+    }
+    .duo > div + div {
+      border-top: 0;
+      border-left: 1px solid var(--rule);
+    }
+  }
+</style>
+

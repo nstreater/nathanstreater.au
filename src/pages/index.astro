@@ -1,0 +1,462 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { Image } from 'astro:assets';
+import markdown from '../content/pages/home.md?raw';
+import reading from '../assets/currently/the-creative-act.png';
+import playing from '../assets/currently/gta-vi.png';
+import listening from '../assets/currently/jame-t-ghosts.png';
+import riding from '../assets/currently/sub-driver-2-0.png';
+
+const logos = [
+  { file: 'coles', name: 'Coles' },
+  { file: 'westfield', name: 'Westfield' },
+  { file: 'tabcorp', name: 'Tabcorp (TAB)' },
+  { file: 'telstra', name: 'Telstra' },
+  { file: 'optus', name: 'Optus' },
+  { file: 'event-cinemas', name: 'Event Cinemas' },
+  { file: 'budget-car-rentals', name: 'Budget' },
+  { file: 'penrith-city-council', name: 'Penrith City Council' },
+];
+
+const ways = [
+  ['Side by side.', 'I work alongside teams and stakeholders, balancing what customers need with what the business needs.'],
+  ['Make sense of it.', "When the path isn't clear, I help everyone see the problem the same way, so the team can build something real."],
+  ['Ship, then learn.', "I'd rather get something real in front of customers and improve it than polish it in private."],
+  ['Close to customers.', 'I test with real people, often. On the TAB app, we ran usability testing every fortnight.'],
+];
+
+const currently = [
+  { k: 'Reading', v: 'The Creative Act: A Way of Being', href: 'https://www.goodreads.com/en/book/show/60965426-the-creative-act', img: reading, alt: 'Cover of The Creative Act: A Way of Being' },
+  { k: 'Playing', v: 'Eagerly awaiting GTA VI', href: 'https://www.rockstargames.com/VI', img: playing, alt: 'Grand Theft Auto VI key art' },
+  { k: 'Listening to', v: 'Jamie T, Ghosts (100 Days of Morning)', href: 'https://shop.jamie-t.com/products/ghosts-100-days-of-morning-lp', img: listening, alt: 'Jamie T, Ghosts artwork' },
+  { k: 'Riding', v: 'Lost Light Speed Driver 2.0', href: 'https://lostsurfboards.com.au/collections/lightspeed', img: riding, alt: 'Lost Light Speed Driver 2.0 surfboard' },
+];
+---
+
+<Base
+  title="Nathan Streater · Head of Design and Product"
+  description="Head of Design and Product at Coles in Sydney. I lead a team of around 50 across Design and Product, and I'm at my best on messy problems."
+  markdown={markdown}
+  mdPath="/index.md"
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Nathan Streater',
+    url: 'https://nathanstreater.au/',
+    image: 'https://nathanstreater.au/icon-512.png',
+    jobTitle: 'Head of Design and Product',
+    worksFor: { '@type': 'Organization', name: 'Coles', url: 'https://www.coles.com.au/' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Sydney', addressCountry: 'AU' },
+    knowsAbout: ['Design leadership', 'Product management', 'Product design', 'Design systems', 'AI', 'Search'],
+    sameAs: [
+      'https://www.linkedin.com/in/nathanstreater',
+      'https://www.instagram.com/nathan_streater',
+      'https://dribbble.com/nathanstreater',
+      'https://medium.com/@nathanstreater',
+      'https://500px.com/inbetweengalaxies',
+      'https://au.pinterest.com/nathanstreater2230/',
+    ],
+  }}
+>
+  <section class="hero wrap">
+    <picture class="sticker shaka">
+      <source srcset="/stickers/nathan-still.png" media="(prefers-reduced-motion: reduce)" />
+      <img src="/stickers/nathan.webp" width="256" height="256" alt="Crayon drawing of Nathan in a backwards cap, throwing a shaka" fetchpriority="high" />
+    </picture>
+    <h1 class="display">
+      I lead Design and Product. I'm at my best on <span class="hl swipe">messy problems</span>.
+    </h1>
+
+    <div class="intro">
+      <p class="who">
+        <strong>Nathan Streater</strong>
+        <span>Head of Design and Product at Coles, Sydney</span>
+      </p>
+      <div class="intro-text">
+        <p>
+          I lead Design across Coles' digital products, and Product for AI and search. I've spent 15 years designing for
+          retail, e-commerce, sport, local government and household brands.
+        </p>
+        <a class="go" href="/work">See my full experience <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="lead-h">
+    <h2 id="lead-h" class="row-heading">Leading teams</h2>
+    <div class="body">
+      <p class="big">
+        These days I lead a team of around 50 across Design and Product. Big teams do their best work when everyone knows
+        what we're building and why, so that's where most of my energy goes.
+      </p>
+      <p class="text">
+        Along the way, we've redesigned the Coles app and website, taken Westfield Direct from a 3-week proof of concept during lockdown to a scalable platform in just 12 months, reimagined the TAB app and worked with some of Australia's biggest household brands.
+      </p>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="how-h">
+    <h2 id="how-h" class="row-heading">How I work</h2>
+    <div class="body">
+      <p class="big">
+        Design hat or Product hat, the job's the same: build things people find <em>useful</em> and <em>love using</em>.
+      </p>
+      <dl class="ways">
+        {
+          ways.map(([term, text]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="teams-h">
+    <h2 id="teams-h" class="row-heading">Teams I've worked with</h2>
+    <ul class="logos body">
+      {
+        logos.map((l) => (
+          <li>
+            <img src={`/logos/${l.file}.png`} width="352" height="176" alt={l.name} loading="lazy" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="life-h">
+    <div class="wrap band-in">
+      <h2 id="life-h" class="visually-hidden">Outside work</h2>
+      <picture class="sticker bindi">
+        <source srcset="/stickers/bindi-still.png" media="(prefers-reduced-motion: reduce)" />
+        <img src="/stickers/bindi.webp" width="512" height="512" alt="Crayon drawing of Bindi the dog, smiling" loading="lazy" />
+      </picture>
+      <div class="band-text">
+        <p class="big">Outside work, I'm a surfer, a gamer and dog dad to Bindi.</p>
+        <div class="box">
+          <h3>Currently</h3>
+          <ul class="now-list">
+            {
+              currently.map((c) => (
+                <li>
+                  <Image src={c.img} alt={c.alt} width={64} height={64} densities={[1, 2]} loading="lazy" />
+                  <span class="k">{c.k}</span>
+                  <span class="v">
+                    <a href={c.href} target="_blank" rel="noopener">
+                      {c.v.split(' ').slice(0, -1).join(' ')}{' '}
+                      <span class="nowrap">
+                        {c.v.split(' ').at(-1)}
+                        <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"></path></svg>
+                      </span>
+                      <span class="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <a class="go" href="/life">See my photography <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</Base>
+
+<style>
+  /* All sizes from the 8px scale in global.css. */
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding-top: var(--s-16);
+    padding-bottom: var(--s-8);
+  }
+  .sticker {
+    display: inline-block;
+  }
+  /* Sticker sits above the I in "I lead", nudged left so the drawing's
+     own white margin lines up with the headline's edge. */
+  .shaka {
+    display: block;
+    width: var(--s-10);
+    margin-left: calc(var(--s-1) * -1);
+    margin-bottom: var(--s-2);
+    transform-origin: 30% 90%;
+    animation: pop 900ms var(--ease-out) 200ms both;
+    transition: rotate 500ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .shaka:hover {
+      rotate: -6deg;
+    }
+  }
+  @keyframes pop {
+    from {
+      scale: 0.6;
+      opacity: 0;
+    }
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--s-3) var(--s-4);
+    margin-top: var(--s-6);
+    max-width: 1000px;
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--t-sm);
+    line-height: var(--l-sm);
+    color: var(--ink-2);
+  }
+  /* Name in the heading style used across the site (20/32, 700); title stays 14px */
+  .who strong {
+    color: var(--ink);
+    font-size: var(--t-lg);
+    line-height: var(--l-lg);
+    font-weight: 700;
+  }
+  .intro-text {
+    display: grid;
+    gap: var(--s-3);
+    justify-items: start;
+    font-size: var(--t-lg);
+    line-height: var(--l-lg);
+  }
+  .intro-text .go {
+    font-size: var(--t-md);
+    line-height: var(--l-md);
+  }
+
+  @media (min-width: 760px) {
+    .hero {
+      padding-top: var(--s-20);
+      padding-bottom: var(--s-16);
+    }
+    .shaka {
+      width: var(--s-16);
+      margin-left: calc(var(--s-2) * -1);
+    }
+    .intro {
+      grid-template-columns: 1fr 2fr;
+      margin-top: var(--s-8);
+    }
+  }
+
+  .ways {
+    margin: var(--s-2) 0 0;
+    width: 100%;
+  }
+  .ways div {
+    display: grid;
+    gap: var(--s-1) var(--s-4);
+    padding-block: var(--s-3);
+    border-top: 1px solid var(--rule);
+  }
+  /* The closing line only on desktop, where it sits indented in the content column.
+     On mobile the next section's full-width hairline closes the list, so a second
+     line here would read as a double rule. */
+  @media (min-width: 900px) {
+    .ways div:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+  .ways dt {
+    font-family: var(--serif);
+    font-size: var(--t-xl);
+    line-height: var(--l-xl);
+    font-weight: 500;
+  }
+  .ways dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .logos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-1) var(--s-3);
+    width: 100%;
+  }
+  .logos img {
+    width: 100%;
+    max-width: 176px;
+    filter: var(--logo-filter);
+    opacity: 0.85;
+    transition: opacity 200ms;
+  }
+  @media (hover: hover) {
+    .logos li:hover img {
+      opacity: 1;
+    }
+  }
+  @media (min-width: 700px) {
+    .logos {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* ---------- Outside work band ---------- */
+  .band {
+    background: var(--paper-2);
+    padding-block: var(--s-8);
+  }
+  .band-in {
+    display: grid;
+    gap: var(--s-4);
+    align-items: center;
+  }
+  .bindi {
+    width: 192px;
+    rotate: 5deg;
+    transition: rotate 500ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .bindi:hover {
+      rotate: -3deg;
+    }
+  }
+  .band-text {
+    display: grid;
+    gap: var(--s-4);
+    justify-items: start;
+  }
+  @media (min-width: 900px) {
+    .band {
+      padding-block: var(--s-16);
+    }
+    .band-in {
+      grid-template-columns: 1fr 3fr;
+    }
+    .bindi {
+      width: 100%;
+      max-width: 256px;
+    }
+  }
+  .box {
+    width: 100%;
+    max-width: 720px;
+    border: 1px solid var(--rule);
+    border-radius: var(--s-2);
+    padding: var(--s-2) var(--s-3) var(--s-1);
+  }
+  .box h3 {
+    font-size: var(--t-lg);
+    line-height: var(--l-lg);
+    font-weight: 700;
+    margin-bottom: var(--s-1);
+  }
+  .box .now-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .box .now-list li {
+    display: grid;
+    grid-template-columns: var(--s-8) 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--s-2);
+    align-content: start;
+    padding-block: var(--s-2);
+    border-top: 1px solid var(--rule);
+  }
+  /* The whole row is the link's hit area; the title carries it */
+  .box .now-list li {
+    position: relative;
+  }
+  .box .v a {
+    text-decoration: none;
+    background-image: linear-gradient(var(--hi-bg), var(--hi-bg));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 100%;
+    transition: background-size 420ms var(--ease-out), color 200ms;
+  }
+  .box .v a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .box .v a:focus-visible {
+    background-size: 100% 100%;
+    color: var(--hi-ink);
+  }
+  @media (hover: hover) {
+    .box .now-list li:hover .v a {
+      background-size: 100% 100%;
+      color: var(--hi-ink);
+    }
+  }
+  /* Focus ring lives on the link's full-row overlay, not the row, so the
+     row's hairline never curves and the ring sits above the next row. */
+  .box .v a:focus-visible {
+    outline: none;
+  }
+  .box .v a:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--s-1);
+    z-index: 1;
+  }
+  .ext {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 4px;
+    vertical-align: 0.1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.55;
+    transition: translate 420ms var(--ease-out), opacity 200ms;
+  }
+  @media (hover: hover) {
+    .box .now-list li:hover .ext {
+      opacity: 1;
+      translate: 2px -2px;
+    }
+  }
+  .box .now-list img {
+    grid-row: 1 / 3;
+    width: var(--s-8);
+    height: var(--s-8);
+    object-fit: cover;
+    border-radius: var(--s-1);
+    box-shadow: var(--shadow-sm);
+  }
+  .box .now-list li:first-child {
+    border-top: 0;
+  }
+  .box .k {
+    font-size: var(--t-xs);
+    line-height: var(--l-xs);
+    color: var(--ink-2);
+  }
+  .box .v {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t-lg);
+    line-height: var(--l-md);
+  }
+  @media (min-width: 700px) {
+    .box .now-list {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--s-4);
+    }
+    .box .now-list li:nth-child(2) {
+      border-top: 0;
+    }
+  }
+
+</style>
